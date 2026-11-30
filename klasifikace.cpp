@@ -21,13 +21,18 @@ int znamky[STUDENTI][PREDMETY] = {
 };
 
 // ===== Funkce – student A =====
-void vypisTabulku(const int (&z)[STUDENTI][PREDMETY]) {
 
+double prumerStudenta(const int (&z)[STUDENTI][PREDMETY], int student);
+double prumerPredmetu(const int (&z)[STUDENTI][PREDMETY], int predmet);
+
+void vypisTabulku(const int (&z)[STUDENTI][PREDMETY]) {
+    std::cout << std::fixed << std::setprecision(2);
+
+    std::cout << std::setw(10) << " ";
     for (int j = 0; j < predmety.size(); j++) {
         std::cout << std::setw(6) << predmety[j];
     }
-
-    std::cout << std::endl;
+    std::cout << std::setw(8) << "prumer" << "\n";
 
     for (int i = 0; i < jmena.size(); i++) {
         std::cout << std::setw(10) << jmena[i];
@@ -36,9 +41,30 @@ void vypisTabulku(const int (&z)[STUDENTI][PREDMETY]) {
             std::cout << std::setw(6) << z[i][j];
         }
 
-        std::cout << std::endl;
+        std::cout << std::setw(8) << prumerStudenta(z, i) << "\n";
     }
+
+    std::cout << std::setw(10) << "prumer";
+
+    for (int j = 0; j < predmety.size(); j++) {
+        std::cout << std::setw(6) << prumerPredmetu(z, j);
+    }
+
+    std::cout << "\n";
 }
+
+int prvniStudentSeZnamkou(const int (&z)[STUDENTI][PREDMETY], int znamka) {
+    for (int i = 0; i < STUDENTI; i++) {
+        for (int j = 0; j < PREDMETY; j++) {
+            if (z[i][j] == znamka) {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+}
+
 
 // ===== Funkce – student B =====
 
